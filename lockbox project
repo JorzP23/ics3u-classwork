@@ -1,6 +1,5 @@
 from microbit import *
 import music
-import speech
 
 # SERVO
 SERVO_LOCKED = 30
@@ -18,31 +17,38 @@ display.scroll("Close Lid")
 sleep(2000)
 pin1.write_analog(SERVO_LOCKED)
 locked = True
+music.play(music.BA_DING)
+music.play(music.BA_DING)
+pin1.set_analog_period(20)
 
 # cycling numbers
 while True:
     if guess != last_guess:
         display.show(guess)
         last_guess = guess
-    if button_a.was_pressed():
+    if button_a.was_pressed() or accelerometer.was_gesture('left'):
         guess+=1
         music.play(music.BA_DING)
         if guess > 9:
             guess = 0
-            music.play(music.PUNCHLINE)
+            music.play(music.BA_DING)
+            music.play(music.BA_DING)
         pin1.set_analog_period(20)
        
 # press b to choose number
-    if button_b.was_pressed():
+    if button_b.was_pressed() or accelerometer.was_gesture('right'):
         if locked:
             if guess == password:
                 guess = 0
                 last_guess = -1
                 pin1.write_analog(SERVO_UNLOCKED)
                 display.scroll("YES")
+                music.play(music.BA_DING)
+                music.play(music.BA_DING)
                 locked = False
             else:
                 display.scroll("NO")
+                guess = 0
                 last_guess = -1
                 sleep(500)
             pin1.set_analog_period(20)
