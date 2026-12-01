@@ -61,6 +61,13 @@ while True:
                 pin0.write_digital(0)
                 locked = False
             else:
+                pin0.write_digital(1)
+                sleep(80)
+                pin0.write_digital(0)
+                sleep(60)
+                pin0.write_digital(1)
+                sleep(80)
+                pin0.write_digital(0)
                 display.scroll("NO")
                 guess = 0
                 last_guess = -1
