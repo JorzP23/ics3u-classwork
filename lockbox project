@@ -43,6 +43,19 @@ while True:
             pin0.write_digital(1)
             sleep(80)
             pin0.write_digital(0)
+        if guess == 5:
+            display.show(guess)
+            pin0.write_digital(1)
+            sleep(80)
+            pin0.write_digital(0)
+            sleep(60)
+            pin0.write_digital(1)
+            sleep(80)
+            pin0.write_digital(0)
+            sleep(60)
+            pin0.write_digital(1)
+            sleep(80)
+            pin0.write_digital(0)
 
     # press b to choose number
     if button_b.was_pressed() or accelerometer.was_gesture('right'):
@@ -68,6 +81,10 @@ while True:
                 pin0.write_digital(1)
                 sleep(80)
                 pin0.write_digital(0)
+                sleep(60)
+                pin0.write_digital(1)
+                sleep(80)
+                pin0.write_digital(0)
                 display.scroll("NO")
                 guess = 0
                 last_guess = -1
@@ -80,3 +97,13 @@ while True:
             locked = True
             sleep(500)
             last_guess = -1
+
+    # check current number
+    if accelerometer.was_gesture('face up'):
+        number = 1
+        while number < guess:
+            pin0.write_digital(1)
+            sleep(300)
+            pin0.write_digital(0)
+            sleep(150)
+            number += 1
