@@ -5,7 +5,8 @@ SERVO_LOCKED = 30
 SERVO_UNLOCKED = 128
 
 # password & choice variables
-password = 6
+password = [0, 7, 0, 4]
+entered = []
 guess = 0
 last_guess = -1
 
@@ -13,7 +14,13 @@ last_guess = -1
 pin1.set_analog_period(20)
 pin1.write_analog(SERVO_UNLOCKED)
 display.scroll("Close Lid")
-sleep(2000)
+
+while not (button_b.was_pressed() or accelerometer.was_gesture('right')):
+    pin0.write_digital(1)
+    sleep(60)
+    pin0.write_digital(0)
+    sleep(1000)
+    
 pin1.write_analog(SERVO_LOCKED)
 locked = True
 pin0.write_digital(1)
@@ -60,35 +67,48 @@ while True:
     # press b to choose number
     if button_b.was_pressed() or accelerometer.was_gesture('right'):
         if locked:
-            if guess == password:
+            entered.append(guess)
+            guess = 0
+            last_guess = -1
+            pin0.write_digital(1)
+            sleep(100)
+            pin0.write_digital(0)
+            sleep(60)
+            pin0.write_digital(1)
+            sleep(100)
+            pin0.write_digital(0)
+
+            if len(entered) == 4:
+                if entered == password:
+                    pin1.write_analog(SERVO_UNLOCKED)
+                    display.scroll("YES")
+                    pin0.write_digital(1)
+                    sleep(100)
+                    pin0.write_digital(0)
+                    sleep(60)
+                    pin0.write_digital(1)
+                    sleep(100)
+                    pin0.write_digital(0)
+                    locked = False
+                else:
+                    pin0.write_digital(1)
+                    sleep(80)
+                    pin0.write_digital(0)
+                    sleep(60)
+                    pin0.write_digital(1)
+                    sleep(80)
+                    pin0.write_digital(0)
+                    sleep(60)
+                    pin0.write_digital(1)
+                    sleep(80)
+                    pin0.write_digital(0)
+                    display.scroll("NO")
+                    guess = 0
+                    last_guess = -1
+                    sleep(500)
+                entered = []
                 guess = 0
                 last_guess = -1
-                pin1.write_analog(SERVO_UNLOCKED)
-                display.scroll("YES")
-                pin0.write_digital(1)
-                sleep(100)
-                pin0.write_digital(0)
-                sleep(60)
-                pin0.write_digital(1)
-                sleep(100)
-                pin0.write_digital(0)
-                locked = False
-            else:
-                pin0.write_digital(1)
-                sleep(80)
-                pin0.write_digital(0)
-                sleep(60)
-                pin0.write_digital(1)
-                sleep(80)
-                pin0.write_digital(0)
-                sleep(60)
-                pin0.write_digital(1)
-                sleep(80)
-                pin0.write_digital(0)
-                display.scroll("NO")
-                guess = 0
-                last_guess = -1
-                sleep(500)
 
         # lock with b while unlocked
         else:
