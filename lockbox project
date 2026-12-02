@@ -8,7 +8,6 @@ SERVO_UNLOCKED = 128
 password = [0, 7, 0, 4]
 entered = []
 guess = 0
-last_guess = -1
 attempts = 3
 
 # startup sequence
@@ -34,9 +33,7 @@ pin0.write_digital(0)
 
 # cycling numbers
 while True:
-    if guess != last_guess:
-        display.show(guess)
-        last_guess = guess
+    display.show(guess)
     if button_a.was_pressed() or accelerometer.was_gesture('left'):
         guess += 1
         pin0.write_digital(1)
@@ -70,7 +67,6 @@ while True:
         if locked:
             entered.append(guess)
             guess = 0
-            last_guess = -1
             pin0.write_digital(1)
             sleep(100)
             pin0.write_digital(0)
@@ -107,11 +103,9 @@ while True:
                     display.scroll("NO")
                     attempts -= 1
                     guess = 0
-                    last_guess = -1
                     sleep(500)
                 entered = []
                 guess = 0
-                last_guess = -1
 
         # lock with b while unlocked
         else:
@@ -119,7 +113,6 @@ while True:
             display.show(Image.DIAMOND)
             locked = True
             sleep(500)
-            last_guess = -1
 
     # kill loop if user goes past 3 attempts
     if attempts == 0:
