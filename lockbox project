@@ -9,6 +9,7 @@ password = [0, 7, 0, 4]
 entered = []
 guess = 0
 last_guess = -1
+attempts = 3
 
 # startup sequence
 pin1.set_analog_period(20)
@@ -90,6 +91,7 @@ while True:
                     sleep(100)
                     pin0.write_digital(0)
                     locked = False
+                    attempts = 3
                 else:
                     pin0.write_digital(1)
                     sleep(80)
@@ -103,6 +105,7 @@ while True:
                     sleep(80)
                     pin0.write_digital(0)
                     display.scroll("NO")
+                    attempts -= 1
                     guess = 0
                     last_guess = -1
                     sleep(500)
@@ -118,9 +121,14 @@ while True:
             sleep(500)
             last_guess = -1
 
+    # kill loop if user goes past 3 attempts
+    if attempts == 0:
+        display.scroll("Zero Tries Left")
+        break
+
     # check current number
     if accelerometer.was_gesture('face up'):
-        number = 1
+        number = 0
         while number < guess:
             pin0.write_digital(1)
             sleep(300)
