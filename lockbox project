@@ -12,10 +12,12 @@ guess = 0
 attempts = 3
 
 # startup sequence
-pin1.set_analog_period(20)
 pin1.write_analog(SERVO_UNLOCKED)
 display.scroll("Close Lid")
+pin1.write_digital(0)
 speech.say('Close Lid', speed=500, pitch=100)
+pin1.set_analog_period(20)
+pin1.write_analog(SERVO_UNLOCKED)
 
 while not (button_b.was_pressed() or accelerometer.was_gesture('right')):
     pin0.write_digital(1)
@@ -52,7 +54,10 @@ while True:
             pin0.write_digital(0)
         if guess == 5:
             display.show(guess)
+            pin1.write_digital(0)
             speech.say('Five', speed=500, pitch=100)
+            pin1.set_analog_period(20)
+            pin1.write_analog(SERVO_LOCKED)
             pin0.write_digital(1)
             sleep(80)
             pin0.write_digital(0)
@@ -82,7 +87,10 @@ while True:
                 if entered == password:
                     pin1.write_analog(SERVO_UNLOCKED)
                     display.scroll("YES")
+                    pin1.write_digital(0)
                     speech.say('Yes', speed=500, pitch=100)
+                    pin1.set_analog_period(20)
+                    pin1.write_analog(SERVO_UNLOCKED)
                     pin0.write_digital(1)
                     sleep(100)
                     pin0.write_digital(0)
@@ -105,7 +113,10 @@ while True:
                     sleep(80)
                     pin0.write_digital(0)
                     display.scroll("NO")
+                    pin1.write_digital(0)
                     speech.say('No', speed=500, pitch=100)
+                    pin1.set_analog_period(20)
+                    pin1.write_analog(SERVO_LOCKED)
                     attempts -= 1
                     guess = 0
                     sleep(500)
@@ -122,7 +133,10 @@ while True:
     # kill loop if user goes past 3 attempts
     if attempts == 0:
         display.scroll("Zero Tries Left")
+        pin1.write_digital(0)
         speech.say('Fail', speed=500, pitch=100)
+        pin1.set_analog_period(20)
+        pin1.write_analog(SERVO_LOCKED)
         break
 
     # check current number
