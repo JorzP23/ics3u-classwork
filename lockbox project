@@ -133,9 +133,7 @@ while True:
     # kill loop if user goes past 3 attempts
     if attempts == 0:
         display.scroll("Zero Tries Left")
-        pin1.write_digital(0)
         speech.say('Fail', speed=500, pitch=100)
-        pin1.set_analog_period(20)
         pin1.write_analog(SERVO_LOCKED)
         break
 
