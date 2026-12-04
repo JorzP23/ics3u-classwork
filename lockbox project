@@ -74,6 +74,7 @@ while True:
     if button_b.was_pressed() or accelerometer.was_gesture('right'):
         if locked:
             entered.append(guess)
+            display.clear()
             guess = 0
             pin0.write_digital(1)
             sleep(100)
