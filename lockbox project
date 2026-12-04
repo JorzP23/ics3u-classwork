@@ -13,6 +13,7 @@ guess = 0
 attempts = 3
 
 # startup sequence
+pin1.set_analog_period(20)
 pin1.write_analog(SERVO_UNLOCKED)
 display.scroll("Close Lid")
 pin1.write_digital(0)
@@ -141,6 +142,7 @@ while True:
             pin0.write_digital(1)
             sleep(80)
             pin0.write_digital(0)
+            pin1.write_digital(0)
             gc.collect()
             speech.say('Lock', speed=500, pitch=100)
             pin1.set_analog_period(20)
