@@ -132,7 +132,19 @@ while True:
         # lock with b while unlocked
         else:
             pin1.write_analog(SERVO_LOCKED)
+            sleep(300)
             display.show(Image.DIAMOND)
+            pin0.write_digital(1)
+            sleep(80)
+            pin0.write_digital(0)
+            sleep(60)
+            pin0.write_digital(1)
+            sleep(80)
+            pin0.write_digital(0)
+            gc.collect()
+            speech.say('Lock', speed=500, pitch=100)
+            pin1.set_analog_period(20)
+            pin1.write_analog(SERVO_LOCKED)
             locked = True
             sleep(500)
 
