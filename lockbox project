@@ -1,5 +1,6 @@
 from microbit import *
 import speech
+import gc
 
 # SERVO
 SERVO_LOCKED = 30
@@ -15,6 +16,7 @@ attempts = 3
 pin1.write_analog(SERVO_UNLOCKED)
 display.scroll("Close Lid")
 pin1.write_digital(0)
+gc.collect()
 speech.say('Close Lid', speed=500, pitch=100)
 pin1.set_analog_period(20)
 pin1.write_analog(SERVO_UNLOCKED)
@@ -55,6 +57,7 @@ while True:
         if guess == 5:
             display.show(guess)
             pin1.write_digital(0)
+            gc.collect()
             speech.say('Five', speed=500, pitch=100)
             pin1.set_analog_period(20)
             pin1.write_analog(SERVO_LOCKED)
@@ -89,6 +92,7 @@ while True:
                     pin1.write_analog(SERVO_UNLOCKED)
                     display.scroll("YES")
                     pin1.write_digital(0)
+                    gc.collect()
                     speech.say('Yes', speed=500, pitch=100)
                     pin1.set_analog_period(20)
                     pin1.write_analog(SERVO_UNLOCKED)
@@ -115,6 +119,7 @@ while True:
                     pin0.write_digital(0)
                     display.scroll("NO")
                     pin1.write_digital(0)
+                    gc.collect()
                     speech.say('No', speed=500, pitch=100)
                     pin1.set_analog_period(20)
                     pin1.write_analog(SERVO_LOCKED)
@@ -134,6 +139,7 @@ while True:
     # kill loop if user goes past 3 attempts
     if attempts == 0:
         display.scroll("Zero Tries Left")
+        gc.collect()
         speech.say('Fail', speed=500, pitch=100)
         pin1.write_analog(SERVO_LOCKED)
         break
