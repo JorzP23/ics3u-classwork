@@ -1,0 +1,20 @@
+#1
+guess = []
+q1 = input("Is it animal, vegetable, or mineral?")
+q2 = input("Is it smaller than a breadbox?")
+
+guess.append(q1)
+guess.append(q2)
+
+if guess == ['animal', 'yes']:
+    print(f"My guess is that you are thinking of a squirrel.")
+elif guess == ['animal', 'no']:
+    print(f"My guess is that you are thinking of a moose.")
+elif guess == ['vegetable', 'yes']:
+    print(f"My guess is that you are thinking of a carrot.")
+elif guess == ['vegetable', 'no']:
+    print(f"My guess is that you are thinking of a watermelon.")
+elif guess == ['mineral', 'yes']:
+    print(f"My guess is that you are thinking of a paper clip.")
+elif guess == ['mineral', 'no']:
+    print(f"My guess is that you are thinking of a Camaro.")
