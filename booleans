@@ -18,3 +18,26 @@ elif guess == ['mineral', 'yes']:
     print(f"My guess is that you are thinking of a paper clip.")
 elif guess == ['mineral', 'no']:
     print(f"My guess is that you are thinking of a Camaro.")
+
+#2
+r1 = input("There is a dark house, will you go into the house or the backyard?")
+if r1 == 'house':
+    r2 = input("You go in and there is a staircase, will you take the stairs or stay?")
+    if r2 == 'stairs':
+        r4 = input("You take the stairs, there is a master bedroom or an attic, which do you enter?")
+        if r4 =='bedroom': print("You enter the master bedroom and take a long nap, never waking up again.")
+        elif r4 =='attic': print("You enter the attic and get locked in, never to be seen again.")
+    elif r2 == 'stay':
+        r5 = input("You stay downstairs, there is a kitchen or a basement, which do you enter?")
+        if r5 =='kitchen': print("You enter the kitchen and eat lots of food from their fridge.")
+        elif r5 =='basement': print("You enter the basement and get locked in, never to be seen again.")
+elif r1 == 'backyard':
+    r3 = input("You sneak into the backyard, there is an entrance to the house and one to the basement. Will you enter the house or basement?")
+    if r3 == 'house':
+        r6 = input("You enter the house, there is a kitchen or a living room, which do you choose?")
+        if r6 =='kitchen': print("You enter the kitchen and eat lots of food from their fridge.")
+        elif r6 =='living room': print("You enter the living room and watch tv on their dusty couch.")
+    elif r3 == 'basement':
+        r7 = input("You enter the basement, there is a dusty chest or a creepy door, which do you choose?")
+        if r7 =='chest': print("You open the dusty chest, there is a million dollars inside.")
+        elif r7 =='door': print("You open the door, you get locked inside, never to be seen again.")
