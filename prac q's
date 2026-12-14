@@ -57,3 +57,15 @@ print(f"Total of even numbers: {even_total}")
 print(f"Total of odd numbers: {odd_total}")
 
 #6
+sentence = input("Enter a sentence: ").lower()
+score = 0
+
+for letter in sentence:
+    if letter == "a" or letter == "e" or letter == "i" or letter == "o" or letter == "u":
+        score = score + 2
+    elif letter == " ":
+        score = score + 0
+    else:
+        score = score + 1
+
+print(f"Total points: {score}")
