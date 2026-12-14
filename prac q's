@@ -26,20 +26,20 @@ elif (day == 0 or day == 7) and vacation == 0:
 elif (day == 0 or day == 7) and vacation == 1:
     print(f"Day {day}, on vacation, off.")
 
-#3
+#1
 n = 0
 while n < 100:
     print(f"{n + 3}")
     n += 3
 
-#4
+#2
 n = 0
 while n < 1000:
     if n % 3 == 0 and n % 5 == 0 and n % 30 != 0:
         print(f"{n + 3}")
     n += 3
 
-#5
+#3
 even_total = 0
 odd_total = 0
 
@@ -56,7 +56,7 @@ while n < 10:
 print(f"Total of even numbers: {even_total}")
 print(f"Total of odd numbers: {odd_total}")
 
-#6
+#4
 sentence = input("Enter a sentence: ").lower()
 score = 0
 
