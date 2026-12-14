@@ -27,3 +27,9 @@ elif (day == 0 or day == 7) and vacation == 1:
     print(f"Day {day}, on vacation, off.")
 
 #3
+n = 0
+while n < 100:
+    print(f"{n + 3}")
+    n += 3
+
+#4
