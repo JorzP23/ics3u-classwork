@@ -59,13 +59,17 @@ print(f"Total of odd numbers: {odd_total}")
 #4
 sentence = input("Enter a sentence: ").lower()
 score = 0
+numbers = []
 
 for letter in sentence:
     if letter == "a" or letter == "e" or letter == "i" or letter == "o" or letter == "u":
         score = score + 2
+        numbers.append(2)
     elif letter == " ":
         score = score + 0
+        numbers.append(0)
     else:
         score = score + 1
+        numbers.append(1)
 
-print(f"Total points: {score}")
+print(f"{sentence} \n {numbers} \n= {score} points.")
