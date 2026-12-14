@@ -40,3 +40,12 @@ while n < 1000:
     n += 3
 
 #5
+numbers = []
+
+while len(numbers) < 10:
+    number = int(input("Give me a number 1 through 10: "))
+    numbers.append(number)
+    print (numbers)
+
+n = 0 
+if numbers[n] % 2 == 0:
