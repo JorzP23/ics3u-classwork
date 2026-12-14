@@ -33,3 +33,10 @@ while n < 100:
     n += 3
 
 #4
+n = 0
+while n < 1000:
+    if n % 3 == 0 and n % 5 == 0 and n % 30 != 0:
+        print(f"{n + 3}")
+    n += 3
+
+#5
