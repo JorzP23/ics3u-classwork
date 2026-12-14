@@ -40,12 +40,20 @@ while n < 1000:
     n += 3
 
 #5
-numbers = []
+even_total = 0
+odd_total = 0
 
-while len(numbers) < 10:
-    number = int(input("Give me a number 1 through 10: "))
-    numbers.append(number)
-    print (numbers)
+n = 0
+while n < 10:
+    num = int(input(f"Enter number {n + 1}: "))
+    n += 1
 
-n = 0 
-if numbers[n] % 2 == 0:
+    if num % 2 == 0:
+        even_total += num
+    else:
+        odd_total += num
+
+print(f"Total of even numbers: {even_total}")
+print(f"Total of odd numbers: {odd_total}")
+
+#6
