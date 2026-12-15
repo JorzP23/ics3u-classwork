@@ -21,14 +21,14 @@ elif (day == 0 or day == 6) and vacation == 1:
 #1
 n = 0
 while n < 100:
-    print(f"{n + 3}")
+    print(n)
     n += 3
 
 #2
 n = 0
 while n < 1000:
     if n % 3 == 0 and n % 5 == 0 and n % 30 != 0:
-        print(f"{n + 3}")
+        print(n)
     n += 3
 
 #3
