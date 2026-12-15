@@ -2,13 +2,7 @@
 number1 = int(input("Give me a number 1 through 10: "))
 number2 = int(input("Give me a another number 1 through 10: "))
 
-if number1 == 6 or number2 == 6:
-    print("Amazing!")
-elif number1 + number2 == 6:
-    print("Amazing!")
-elif number1 - number2 == 6:
-    print("Amazing!")
-elif number2 - number1 == 6:
+if number1 == 6 or number2 == 6 or number1 + number2 == 6 or abs(number1 - number2) == 6:
     print("Amazing!")
 else:
     print("Meh.")
