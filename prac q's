@@ -8,17 +8,15 @@ else:
     print("Meh.")
 
 #2
-day = int(input("Give me a day of the week as a number, sunday being 0 and saturday being 7: "))
+day = int(input("Give me a day of the week as a number, sunday being 0 and saturday being 6: "))
 vacation = int(input("Are you on vacation? 1 for yes, 0 for no: "))
 
-if day > 0 and day < 7 and vacation == 0:
-    print(f"Day {day}, not on vacation, 7:00.")
-elif day > 0 and day < 7 and vacation == 1:
-    print(f"Day {day}, on vacation, 10:00.")
-elif (day == 0 or day == 7) and vacation == 0:
-    print(f"Day {day}, not on vacation, 10:00.")
-elif (day == 0 or day == 7) and vacation == 1:
-    print(f"Day {day}, on vacation, off.")
+if day > 0 and day < 6 and vacation == 0:
+    print(f"7:00.")
+elif day > 0 and day < 6 and vacation == 1 or (day == 0 or day == 6) and vacation == 0:
+    print(f"10:00.")
+elif (day == 0 or day == 6) and vacation == 1:
+    print(f"Off.")
 
 #1
 n = 0
