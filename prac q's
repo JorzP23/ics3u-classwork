@@ -65,6 +65,3 @@ for letter in sentence:
         numbers += "1"
 
 print(f"{sentence} \n{numbers} \n= {score} points.")
-        numbers.append(1)
-
-print(f"{sentence} \n{numbers} \n= {score} points.")
