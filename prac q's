@@ -54,7 +54,7 @@ score = 0
 numbers = []
 
 for letter in sentence:
-    if letter == "a" or letter == "e" or letter == "i" or letter == "o" or letter == "u":
+    if letter in "aeiou":
         score = score + 2
         numbers.append(2)
     elif letter == " ":
@@ -64,4 +64,4 @@ for letter in sentence:
         score = score + 1
         numbers.append(1)
 
-print(f"{sentence} \n {numbers} \n= {score} points.")
+print(f"{sentence} \n{numbers} \n= {score} points.")
